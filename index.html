@@ -5,10 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>最強蝸牛 遊戲紀錄</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    header h1 { margin: 0; font-size: clamp(1.15rem, 6vw, 1.5rem); }
+    #refresh {
+      margin-left: auto; flex: none; width: 44px; height: 44px;
+      display: grid; place-items: center; padding: 0; cursor: pointer;
+      background: var(--card); color: var(--series);
+      border: 1px solid var(--border); border-radius: 50%;
+    }
+    #refresh:active { opacity: .65; }
+  </style>
 </head>
 <body>
   <main>
-    <h1>🐌 最強蝸牛・遊戲紀錄</h1>
+    <header>
+      <h1>🐌 最強蝸牛・遊戲紀錄</h1>
+      <button id="refresh" type="button" aria-label="重新整理" title="重新整理" onclick="window.location.reload()">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10a9 9 0 1 0 0 4M21 4v6h-6"/>
+        </svg>
+      </button>
+    </header>
     <div id="categories"></div>
     <p id="error" class="muted" hidden>無法載入紀錄。</p>
   </main>
