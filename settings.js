@@ -23,9 +23,38 @@
     return b;
   });
 
+  // 色盤：每一列是一個部位，點一下只換那個部位
+  var palettes = {
+    shell: ['#e8913a', '#d9483b', '#e8689a', '#8e5bd0', '#257de0', '#1fa59a', '#e0b12c', '#8b5a2b', '#555a66'],
+    body: ['#a9cf6b', '#f3d9c4', '#f4e4b0', '#f5b8c4', '#d3c1ee', '#a8d4f5', '#a5e0d4', '#d9b38c', '#e4e4e4']
+  };
+  var swatches = [];
+  Object.keys(palettes).forEach(function (part) {
+    var row = menu.querySelector('[data-palette="' + part + '"]');
+    var custom = row.querySelector('label');
+    palettes[part].forEach(function (color) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.style.background = color;
+      b.setAttribute('aria-label', color);
+      b.addEventListener('click', function () {
+        var colors = { shell: inputs[0].value, body: inputs[1].value };
+        colors[part] = color;
+        show(colors);
+        Snail.save(colors);
+      });
+      row.insertBefore(b, custom);
+      swatches.push({ part: part, color: color, button: b });
+    });
+  });
+
   function show(colors) {
     Snail.apply(colors);
     for (var i = 0; i < inputs.length; i++) inputs[i].value = colors[inputs[i].getAttribute('data-part')];
+    swatches.forEach(function (w) {
+      w.button.setAttribute('aria-pressed', String(w.color === colors[w.part]));
+    });
     presets.forEach(function (p, j) {
       buttons[j].setAttribute('aria-pressed', String(p.shell === colors.shell && p.body === colors.body));
     });

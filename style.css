@@ -77,14 +77,21 @@ details { margin-top: 12px; }
 .back { color: var(--series); text-decoration: none; }
 #snail-menu .preview { display: block; width: 160px; margin: 0 auto; }
 #snail-menu .presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-#snail-menu button {
+#snail-menu .presets button {
   display: flex; align-items: center; gap: 6px;
   font: inherit; cursor: pointer; color: var(--text); background: none;
   border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
 }
-#snail-menu button[aria-pressed="true"] { border-color: var(--series); box-shadow: 0 0 0 1px var(--series); }
+#snail-menu .presets button[aria-pressed="true"] { border-color: var(--series); box-shadow: 0 0 0 1px var(--series); }
 #snail-menu .swatch { width: 14px; height: 14px; border-radius: 50%; }
-#snail-menu label { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; }
+#snail-menu h3 { font-size: .95rem; margin: 12px 0 8px; }
+#snail-menu .palette { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#snail-menu .chip {
+  width: 36px; height: 36px; padding: 0; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 50%;
+}
+#snail-menu .chip[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--series); }
+#snail-menu label { display: inline-flex; align-items: center; gap: 6px; }
 .chart .snail { pointer-events: none; }
 .snail .body, .snail .shell { stroke-width: 1; stroke-linejoin: round; }
 .snail .body { fill: var(--snail-body); stroke: color-mix(in srgb, var(--snail-body), #000 45%); }
