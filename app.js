@@ -115,12 +115,55 @@
     return ticks;
   }
 
+  // ---- 蝸牛 ----------------------------------------------------------
+  // 原點是腹足底部中央，頭朝右
+  function makeSnail() {
+    var g = svg('g', { class: 'snail', 'aria-hidden': 'true' });
+    [
+      // 身體與頭
+      ['path', { class: 'body', d: 'M-17,0 Q-10,-6 0,-5 L7,-6 Q8,-15 13,-15 Q18,-14 17,-7 Q17,0 11,0 Z' }],
+      // 觸角與眼睛
+      ['path', { class: 'feeler', d: 'M11,-14 L9,-21 M15,-13 L18,-20' }],
+      ['circle', { class: 'eye', cx: 9, cy: -21, r: 1.8 }],
+      ['circle', { class: 'eye', cx: 18, cy: -20, r: 1.8 }],
+      ['circle', { class: 'eye', cx: 13.5, cy: -9, r: 1.2 }],
+      // 殼
+      ['circle', { class: 'shell', cx: -3, cy: -12, r: 10 }],
+      ['path', { class: 'swirl', d: 'M-3,-12 a2,2 0 0 1 4,0 a4,4 0 0 1 -8,0 a6,6 0 0 1 12,0' }]
+    ].forEach(function (d) { g.appendChild(svg(d[0], d[1])); });
+    return g;
+  }
+
+  // 讓蝸牛沿著折線從起點爬到終點；animate 為 false 時直接停在終點
+  function crawl(root, path, snail, animate) {
+    var total = path.getTotalLength();
+    function place(len, stretch) {
+      var p = path.getPointAtLength(len);
+      var a = path.getPointAtLength(Math.max(0, len - 8));
+      var b = path.getPointAtLength(Math.min(total, len + 8));
+      var deg = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+      snail.setAttribute('transform', 'translate(' + p.x + ',' + p.y + ') rotate(' + deg + ') scale(' + stretch + ',1)');
+    }
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!animate || still || !total) { place(total, 1); return; }
+    var duration = 5000, begin = null;
+    place(0, 1);
+    requestAnimationFrame(function step(now) {
+      if (!root.isConnected) return; // 圖表已重畫
+      if (begin === null) begin = now;
+      var k = Math.min(1, (now - begin) / duration);
+      // 一伸一縮地前進
+      place(total * k, k < 1 ? 1 + 0.08 * Math.sin(k * Math.PI * 24) : 1);
+      if (k < 1) requestAnimationFrame(step);
+    });
+  }
+
   // ---- 圖表 ----------------------------------------------------------
-  function drawChart(wrap, points, cat, type) {
+  function drawChart(wrap, points, cat, type, animate) {
     wrap.textContent = '';
     var W = Math.max(wrap.clientWidth, 280);
     var H = W < 480 ? 240 : 300;
-    var m = { l: 44, r: 16, t: 24, b: 28 };
+    var m = { l: 44, r: 18, t: 48, b: 28 };
 
     var t0 = points[0].t;
     var t1 = points[points.length - 1].t;
@@ -185,7 +228,8 @@
       class: 'area',
       d: line + 'L' + x(last.t).toFixed(1) + ',' + y(yMin) + 'L' + x(t0).toFixed(1) + ',' + y(yMin) + 'Z'
     }));
-    root.appendChild(svg('path', { class: 'line', d: line }));
+    var linePath = svg('path', { class: 'line', d: line });
+    root.appendChild(linePath);
 
     // 每一筆都標點（最後一點由終點標記負責）
     if (type.showPoints) {
@@ -267,8 +311,11 @@
     root.appendChild(svg('circle', { class: 'ring', cx: x(last.t), cy: y(last.value), r: 6 }));
     root.appendChild(svg('circle', { class: 'dot', cx: x(last.t), cy: y(last.value), r: 4 }));
     root.appendChild(svg('text', {
-      class: 'end-label', x: x(last.t) - 8, y: y(last.value) - 10, 'text-anchor': 'end', text: type.fmt(last.value)
+      class: 'end-label', x: x(last.t) - 8, y: y(last.value) - 30, 'text-anchor': 'end', text: type.fmt(last.value)
     }));
+
+    var snail = makeSnail();
+    root.appendChild(snail);
 
     // 互動：十字線 + 浮動說明
     var cross = svg('line', { class: 'cross', y1: m.t, y2: H - m.b, visibility: 'hidden' });
@@ -277,6 +324,7 @@
     var hit = svg('rect', { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: 'transparent' });
     [cross, hoverRing, hoverDot, hit].forEach(function (n) { root.appendChild(n); });
     wrap.appendChild(root);
+    crawl(root, linePath, snail, animate);
 
     var tip = el('div', { className: 'tip', hidden: '' });
     var tipDate = el('div', { className: 'd' });
@@ -408,7 +456,7 @@
       name: cat.name,
       section: section,
       // 隱藏時寬度是 0，所以要在顯示之後才畫
-      draw: function () { if (points.length) drawChart(chart, points, cat, type); }
+      draw: function (animate) { if (points.length) drawChart(chart, points, cat, type, animate); }
     };
   }
 
@@ -439,7 +487,7 @@
         buttons[j].setAttribute('aria-selected', j === i ? 'true' : 'false');
         buttons[j].tabIndex = j === i ? 0 : -1;
       });
-      views[i].draw();
+      views[i].draw(true);
       if (remember) {
         try { history.replaceState(null, '', '#' + encodeURIComponent(views[i].name)); } catch (e) { /* 忽略 */ }
       }
