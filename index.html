@@ -6,7 +6,7 @@
   <title>最強蝸牛 遊戲紀錄</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
     header h1 { margin: 0; font-size: clamp(1.15rem, 6vw, 1.5rem); }
     #settings { margin-left: auto; }
     #settings svg { width: 30px; }
@@ -21,6 +21,7 @@
 </head>
 <body>
   <main>
+    <div class="topbar">
     <header>
       <h1>🐌 最強蝸牛・遊戲紀錄</h1>
       <a id="settings" href="settings.html" aria-label="設定" title="設定">
@@ -32,6 +33,7 @@
         </svg>
       </button>
     </header>
+    </div>
     <div id="categories"></div>
     <p id="error" class="muted" hidden>無法載入紀錄。</p>
   </main>

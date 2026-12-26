@@ -459,7 +459,8 @@
       nav.appendChild(b);
       return b;
     });
-    container.parentNode.insertBefore(nav, container);
+    // 和標題放在同一個置頂區塊
+    document.querySelector('.topbar').appendChild(nav);
 
     var active = -1;
     function select(i, remember) {
