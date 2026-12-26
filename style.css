@@ -76,13 +76,14 @@ details { margin-top: 12px; }
 .chart .ring { fill: var(--card); }
 .back { color: var(--series); text-decoration: none; }
 #snail-menu .preview { display: block; width: 160px; margin: 0 auto; }
-#snail-menu .presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-#snail-menu .presets button {
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.card .pills:last-child { margin-bottom: 0; }
+.pills button {
   display: flex; align-items: center; gap: 6px;
   font: inherit; cursor: pointer; color: var(--text); background: none;
   border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
 }
-#snail-menu .presets button[aria-pressed="true"] { border-color: var(--series); box-shadow: 0 0 0 1px var(--series); }
+.pills button[aria-pressed="true"] { border-color: var(--series); box-shadow: 0 0 0 1px var(--series); }
 #snail-menu .swatch { width: 14px; height: 14px; border-radius: 50%; }
 #snail-menu h3 { font-size: .95rem; margin: 12px 0 8px; }
 #snail-menu .palette { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

@@ -68,4 +68,26 @@
   });
 
   show(Snail.load());
+
+  var speeds = [
+    { name: '很慢', seconds: 20 },
+    { name: '慢', seconds: 12 },
+    { name: '中', seconds: 7 },
+    { name: '快', seconds: 3 }
+  ];
+  var row = document.querySelector('#speed-menu .pills');
+  var speedButtons = speeds.map(function (sp) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = sp.name + '（' + sp.seconds + ' 秒）';
+    b.addEventListener('click', function () { Snail.saveSeconds(sp.seconds); showSpeed(sp.seconds); });
+    row.appendChild(b);
+    return b;
+  });
+  function showSpeed(seconds) {
+    speeds.forEach(function (sp, i) {
+      speedButtons[i].setAttribute('aria-pressed', String(sp.seconds === seconds));
+    });
+  }
+  showSpeed(Snail.loadSeconds());
 })();

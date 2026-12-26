@@ -5,6 +5,8 @@ window.Snail = (function () {
   var SVGNS = 'http://www.w3.org/2000/svg';
   var KEY = 'snail-colors';
   var DEFAULTS = { shell: '#e8913a', body: '#a9cf6b' };
+  var SPEED_KEY = 'snail-seconds';
+  var DEFAULT_SECONDS = 12; // 爬完全程要幾秒
 
   // 原點是腹足底部中央，頭朝右
   function make() {
@@ -45,6 +47,17 @@ window.Snail = (function () {
     try { localStorage.setItem(KEY, JSON.stringify({ shell: colors.shell, body: colors.body })); } catch (e) { /* 忽略 */ }
   }
 
+  function loadSeconds() {
+    try {
+      var n = Number(localStorage.getItem(SPEED_KEY));
+      if (n > 0) return n;
+    } catch (e) { /* 忽略 */ }
+    return DEFAULT_SECONDS;
+  }
+  function saveSeconds(n) {
+    try { localStorage.setItem(SPEED_KEY, String(n)); } catch (e) { /* 忽略 */ }
+  }
+
   // 把蝸牛放進頁面上預留的 <svg data-snail>
   var slots = document.querySelectorAll('svg[data-snail]');
   for (var i = 0; i < slots.length; i++) slots[i].appendChild(make());
@@ -52,5 +65,8 @@ window.Snail = (function () {
   // 按上一頁回來時，重新讀取配色
   window.addEventListener('pageshow', function () { apply(load()); });
 
-  return { make: make, load: load, apply: apply, save: save, DEFAULTS: DEFAULTS };
+  return {
+    make: make, load: load, apply: apply, save: save, DEFAULTS: DEFAULTS,
+    loadSeconds: loadSeconds, saveSeconds: saveSeconds
+  };
 })();

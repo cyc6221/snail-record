@@ -128,14 +128,14 @@
     }
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!animate || still || !total) { place(total, 1); return; }
-    var duration = 12000, begin = null;
+    var seconds = Snail.loadSeconds(), duration = seconds * 1000, begin = null;
     place(0, 1);
     requestAnimationFrame(function step(now) {
       if (!root.isConnected) return; // 圖表已重畫
       if (begin === null) begin = now;
       var k = Math.min(1, (now - begin) / duration);
       // 一伸一縮地前進
-      place(total * k, k < 1 ? 1 + 0.08 * Math.sin(k * Math.PI * 24) : 1);
+      place(total * k, k < 1 ? 1 + 0.08 * Math.sin(k * Math.PI * 2 * seconds) : 1);
       if (k < 1) requestAnimationFrame(step);
     });
   }
