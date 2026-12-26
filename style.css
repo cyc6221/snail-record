@@ -41,7 +41,12 @@ h2 { font-size: 1.1rem; margin: 0 0 8px; }
 }
 .hero { font-size: 3rem; font-weight: 600; line-height: 1.1; margin: 4px 0; }
 .card p { margin: 0; }
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg);
+  margin: -24px -16px 8px; padding: 12px 16px 8px;
+}
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
 .tabs button {
   font: inherit;
   cursor: pointer;
