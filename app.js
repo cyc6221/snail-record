@@ -505,6 +505,51 @@
     });
   }
 
+  // ---- 蝸牛配色 ------------------------------------------------------
+  function setupSnailMenu(menu) {
+    var KEY = 'snail-colors';
+    var presets = [
+      { name: '原色', shell: '#e8913a', body: '#a9cf6b' },
+      { name: '藍色', shell: '#257de0', body: '#a8d4f5' },
+      { name: '粉紅', shell: '#e8689a', body: '#f3d9c4' },
+      { name: '紫色', shell: '#8e5bd0', body: '#d3c1ee' },
+      { name: '金色', shell: '#e0b12c', body: '#f4e4b0' }
+    ];
+    var inputs = menu.querySelectorAll('input[data-part]');
+    var buttons = presets.map(function (p) {
+      var dot = el('span', { className: 'swatch' });
+      dot.style.background = p.shell;
+      var b = el('button', { type: 'button' }, [dot, document.createTextNode(p.name)]);
+      b.addEventListener('click', function () { apply(p, true); });
+      menu.querySelector('.presets').appendChild(b);
+      return b;
+    });
+
+    function apply(colors, remember) {
+      var root = document.documentElement;
+      root.style.setProperty('--snail-shell', colors.shell);
+      root.style.setProperty('--snail-body', colors.body);
+      for (var i = 0; i < inputs.length; i++) inputs[i].value = colors[inputs[i].getAttribute('data-part')];
+      presets.forEach(function (p, j) {
+        buttons[j].setAttribute('aria-pressed', String(p.shell === colors.shell && p.body === colors.body));
+      });
+      if (remember) {
+        try { localStorage.setItem(KEY, JSON.stringify({ shell: colors.shell, body: colors.body })); } catch (e) { /* 忽略 */ }
+      }
+    }
+
+    menu.addEventListener('input', function () {
+      var colors = {};
+      for (var i = 0; i < inputs.length; i++) colors[inputs[i].getAttribute('data-part')] = inputs[i].value;
+      apply(colors, true);
+    });
+
+    var saved;
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* 忽略 */ }
+    apply(saved && saved.shell && saved.body ? saved : presets[0], false);
+  }
+  setupSnailMenu(document.getElementById('snail-menu'));
+
   // ---- 載入 ----------------------------------------------------------
   function getJSON(url) {
     return fetch(url, { cache: 'no-cache' }).then(function (res) {

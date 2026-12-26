@@ -69,12 +69,22 @@ details { margin-top: 12px; }
 .chart .area { fill: var(--series); opacity: .1; }
 .chart .dot { fill: var(--series); }
 .chart .ring { fill: var(--card); }
+#snail-menu .presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+#snail-menu button {
+  display: flex; align-items: center; gap: 6px;
+  font: inherit; cursor: pointer; color: var(--text); background: none;
+  border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
+}
+#snail-menu button[aria-pressed="true"] { border-color: var(--series); box-shadow: 0 0 0 1px var(--series); }
+#snail-menu .swatch { width: 14px; height: 14px; border-radius: 50%; }
+#snail-menu label { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; }
 .chart .snail { pointer-events: none; }
-.chart .snail .body { fill: #a9cf6b; stroke: #5f7f2f; stroke-width: 1; stroke-linejoin: round; }
-.chart .snail .feeler { fill: none; stroke: #5f7f2f; stroke-width: 1.5; stroke-linecap: round; }
+.chart .snail .body, .chart .snail .shell { stroke-width: 1; stroke-linejoin: round; }
+.chart .snail .body { fill: var(--snail-body); stroke: color-mix(in srgb, var(--snail-body), #000 45%); }
+.chart .snail .feeler { fill: none; stroke: color-mix(in srgb, var(--snail-body), #000 45%); stroke-width: 1.5; stroke-linecap: round; }
 .chart .snail .eye { fill: #26300f; }
-.chart .snail .shell { fill: #e8913a; stroke: #8a4b14; stroke-width: 1; }
-.chart .snail .swirl { fill: none; stroke: #8a4b14; stroke-width: 1.3; stroke-linecap: round; }
+.chart .snail .shell { fill: var(--snail-shell); stroke: color-mix(in srgb, var(--snail-shell), #000 40%); }
+.chart .snail .swirl { fill: none; stroke: color-mix(in srgb, var(--snail-shell), #000 40%); stroke-width: 1.3; stroke-linecap: round; }
 .chart .cross { stroke: var(--axis); stroke-width: 1; }
 .tip {
   position: absolute;
