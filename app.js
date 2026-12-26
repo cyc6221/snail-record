@@ -146,7 +146,7 @@
     }
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!animate || still || !total) { place(total, 1); return; }
-    var duration = 5000, begin = null;
+    var duration = 12000, begin = null;
     place(0, 1);
     requestAnimationFrame(function step(now) {
       if (!root.isConnected) return; // 圖表已重畫
