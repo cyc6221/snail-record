@@ -116,24 +116,6 @@
   }
 
   // ---- 蝸牛 ----------------------------------------------------------
-  // 原點是腹足底部中央，頭朝右
-  function makeSnail() {
-    var g = svg('g', { class: 'snail', 'aria-hidden': 'true' });
-    [
-      // 身體與頭
-      ['path', { class: 'body', d: 'M-17,0 Q-10,-6 0,-5 L7,-6 Q8,-15 13,-15 Q18,-14 17,-7 Q17,0 11,0 Z' }],
-      // 觸角與眼睛
-      ['path', { class: 'feeler', d: 'M11,-14 L9,-21 M15,-13 L18,-20' }],
-      ['circle', { class: 'eye', cx: 9, cy: -21, r: 1.8 }],
-      ['circle', { class: 'eye', cx: 18, cy: -20, r: 1.8 }],
-      ['circle', { class: 'eye', cx: 13.5, cy: -9, r: 1.2 }],
-      // 殼
-      ['circle', { class: 'shell', cx: -3, cy: -12, r: 10 }],
-      ['path', { class: 'swirl', d: 'M-3,-12 a2,2 0 0 1 4,0 a4,4 0 0 1 -8,0 a6,6 0 0 1 12,0' }]
-    ].forEach(function (d) { g.appendChild(svg(d[0], d[1])); });
-    return g;
-  }
-
   // 讓蝸牛沿著折線從起點爬到終點；animate 為 false 時直接停在終點
   function crawl(root, path, snail, animate) {
     var total = path.getTotalLength();
@@ -314,7 +296,7 @@
       class: 'end-label', x: x(last.t) - 8, y: y(last.value) - 30, 'text-anchor': 'end', text: type.fmt(last.value)
     }));
 
-    var snail = makeSnail();
+    var snail = Snail.make();
     root.appendChild(snail);
 
     // 互動：十字線 + 浮動說明
@@ -504,51 +486,6 @@
       timer = setTimeout(function () { views[active].draw(); }, 100);
     });
   }
-
-  // ---- 蝸牛配色 ------------------------------------------------------
-  function setupSnailMenu(menu) {
-    var KEY = 'snail-colors';
-    var presets = [
-      { name: '原色', shell: '#e8913a', body: '#a9cf6b' },
-      { name: '藍色', shell: '#257de0', body: '#a8d4f5' },
-      { name: '粉紅', shell: '#e8689a', body: '#f3d9c4' },
-      { name: '紫色', shell: '#8e5bd0', body: '#d3c1ee' },
-      { name: '金色', shell: '#e0b12c', body: '#f4e4b0' }
-    ];
-    var inputs = menu.querySelectorAll('input[data-part]');
-    var buttons = presets.map(function (p) {
-      var dot = el('span', { className: 'swatch' });
-      dot.style.background = p.shell;
-      var b = el('button', { type: 'button' }, [dot, document.createTextNode(p.name)]);
-      b.addEventListener('click', function () { apply(p, true); });
-      menu.querySelector('.presets').appendChild(b);
-      return b;
-    });
-
-    function apply(colors, remember) {
-      var root = document.documentElement;
-      root.style.setProperty('--snail-shell', colors.shell);
-      root.style.setProperty('--snail-body', colors.body);
-      for (var i = 0; i < inputs.length; i++) inputs[i].value = colors[inputs[i].getAttribute('data-part')];
-      presets.forEach(function (p, j) {
-        buttons[j].setAttribute('aria-pressed', String(p.shell === colors.shell && p.body === colors.body));
-      });
-      if (remember) {
-        try { localStorage.setItem(KEY, JSON.stringify({ shell: colors.shell, body: colors.body })); } catch (e) { /* 忽略 */ }
-      }
-    }
-
-    menu.addEventListener('input', function () {
-      var colors = {};
-      for (var i = 0; i < inputs.length; i++) colors[inputs[i].getAttribute('data-part')] = inputs[i].value;
-      apply(colors, true);
-    });
-
-    var saved;
-    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* 忽略 */ }
-    apply(saved && saved.shell && saved.body ? saved : presets[0], false);
-  }
-  setupSnailMenu(document.getElementById('snail-menu'));
 
   // ---- 載入 ----------------------------------------------------------
   function getJSON(url) {
