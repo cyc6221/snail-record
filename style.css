@@ -132,8 +132,7 @@ td { font-variant-numeric: tabular-nums; }[hidden] { display: none !important; }
 #resonance thead th { background: #406eb6; color: white; border: 0; }
 #resonance [scope="row"] { color: var(--text); width: 28%; }
 #resonance td { color: #994d0b; }
-#resonance tr > :first-child { width: 14%; text-align: center; }
-#resonance thead th:first-child { white-space: nowrap; }
+#resonance tr > :nth-child(2) { width: 14%; text-align: center; white-space: nowrap; }
 @media (prefers-color-scheme: dark) {
   #resonance td { color: #ffb573; }
 }
