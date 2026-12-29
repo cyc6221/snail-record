@@ -505,6 +505,12 @@
       var views = cats.map(function (cat) { return renderCategory(container, cat); })
         .filter(Boolean);
       if (!views.length) throw new Error('empty');
+      var resonance = document.getElementById('resonance');
+      views.push({
+        name: resonance.getAttribute('aria-label'),
+        section: resonance,
+        draw: function () {} // 靜態表格無須重繪
+      });
       setupTabs(container, views);
     })
     .catch(function () {
