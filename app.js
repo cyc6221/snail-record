@@ -443,8 +443,8 @@
   }
 
   // ---- 導航：一次顯示一個種類 ----------------------------------------
-  function setupTabs(container, views) {
-    var nav = el('div', { className: 'tabs', role: 'tablist' });
+  function setupTabs(container, views, label, start, onChange) {
+    var nav = el('div', { className: 'tabs', role: 'tablist', 'aria-label': label });
     var buttons = views.map(function (v, i) {
       var b = el('button', { type: 'button', role: 'tab', 'aria-controls': v.section.id, text: v.name });
       b.addEventListener('click', function () { select(i, true); });
@@ -459,8 +459,7 @@
       nav.appendChild(b);
       return b;
     });
-    // 和標題放在同一個置頂區塊
-    document.querySelector('.topbar').appendChild(nav);
+    container.appendChild(nav);
 
     var active = -1;
     function select(i, remember) {
@@ -470,21 +469,34 @@
         buttons[j].setAttribute('aria-selected', j === i ? 'true' : 'false');
         buttons[j].tabIndex = j === i ? 0 : -1;
       });
-      views[i].draw(true);
-      if (remember) {
-        try { history.replaceState(null, '', '#' + encodeURIComponent(views[i].name)); } catch (e) { /* 忽略 */ }
-      }
+      if (views[i].draw) views[i].draw(true);
+      if (remember && onChange) onChange(views[i].name);
     }
+    select(start, false);
+    return function () { return views[active]; };
+  }
+
+  function setupNavigation(views) {
+    var resonance = document.getElementById('resonance');
+    var tiers = Array.from(resonance.children, function (panel) {
+      return { name: panel.getAttribute('aria-label'), section: panel };
+    });
+    var tierNav = el('div');
+    resonance.prepend(tierNav);
+    setupTabs(tierNav, tiers, '文明同調分級', 0);
+    views.push({ name: resonance.getAttribute('aria-label'), section: resonance });
 
     var wanted = decodeURIComponent(location.hash.slice(1));
-    var start = 0;
-    views.forEach(function (v, i) { if (v.name === wanted) start = i; });
-    select(start, false);
+    if (wanted === '文明銅調') wanted = '文明同調';
+    var start = Math.max(0, views.findIndex(function (v) { return v.name === wanted; }));
+    var current = setupTabs(document.querySelector('.topbar'), views, '遊戲紀錄', start, function (name) {
+      try { history.replaceState(null, '', '#' + encodeURIComponent(name)); } catch (e) { /* 忽略 */ }
+    });
 
     var timer;
     window.addEventListener('resize', function () {
       clearTimeout(timer);
-      timer = setTimeout(function () { views[active].draw(); }, 100);
+      timer = setTimeout(function () { if (current().draw) current().draw(); }, 100);
     });
   }
 
@@ -505,13 +517,7 @@
       var views = cats.map(function (cat) { return renderCategory(container, cat); })
         .filter(Boolean);
       if (!views.length) throw new Error('empty');
-      var resonance = document.getElementById('resonance');
-      views.push({
-        name: resonance.getAttribute('aria-label'),
-        section: resonance,
-        draw: function () {} // 靜態表格無須重繪
-      });
-      setupTabs(container, views);
+      setupNavigation(views);
     })
     .catch(function () {
       document.getElementById('error').hidden = false;

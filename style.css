@@ -143,3 +143,4 @@ td { font-variant-numeric: tabular-nums; }[hidden] { display: none !important; }
   #resonance :is(th, td) { padding: 8px 4px; font-size: .875rem; overflow-wrap: anywhere; }
   #resonance [scope="row"] { width: 30%; }
 }
+#resonance .tabs button { flex: 1; min-height: 44px; }
