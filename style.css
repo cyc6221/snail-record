@@ -130,13 +130,11 @@ td { font-variant-numeric: tabular-nums; }[hidden] { display: none !important; }
 #resonance :is(th, td) { vertical-align: top; padding: 10px 8px; }
 #resonance th { font-size: 1rem; font-weight: 600; }
 #resonance thead th { background: #406eb6; color: white; border: 0; }
-#resonance :is(thead th:first-child, [scope="rowgroup"]) { text-align: center; white-space: nowrap; }
-#resonance [scope="rowgroup"] { color: #bc3232; }
 #resonance [scope="row"] { color: var(--text); width: 28%; }
 #resonance td { color: #994d0b; }
-#resonance tbody + tbody tr:first-child > * { border-top-width: 2px; }
+#resonance tr > :first-child { width: 14%; text-align: center; }
+#resonance thead th:first-child { white-space: nowrap; }
 @media (prefers-color-scheme: dark) {
-  #resonance [scope="rowgroup"] { color: #ff8888; }
   #resonance td { color: #ffb573; }
 }
 @media (max-width: 600px) {
