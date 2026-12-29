@@ -20,44 +20,44 @@
     #refresh:active, #settings:active { opacity: .65; }
     #resonance tr > :nth-child(3) { width: 14%; text-align: center; }
     #resonance thead th:nth-child(3) { white-space: nowrap; }
-    #resonance #tier-0 {
+    #resonance {
       --ink: #475569; --tint: #eff4fa; --blue: #1755aa;
       --amber: #924600; --gray: #526175; --bonus: #087356;
     }
     @media (prefers-color-scheme: dark) {
-      #resonance #tier-0 {
+      #resonance {
         --ink: #c2ccdb; --tint: #232d3a; --blue: #90c5ff;
         --amber: #ffca7a; --gray: #bbc4d2; --bonus: #62dfbc;
       }
     }
-    #tier-0 table :is(th,td) { padding: 15px 12px; vertical-align: middle; }
-    #tier-0 table thead th { background: var(--tint); color: var(--ink); font-size: .84rem; padding-block: 9px; }
-    #tier-0 table td { color: var(--ink); font-size: .92rem; }
-    #tier-0 table tr > :first-child { padding-left: 20px; }
-    #tier-0 table tr > :nth-child(3) { width: 18%; }
-    #tier-0 .status {
+    #resonance table :is(th,td) { padding: 15px 12px; vertical-align: middle; }
+    #resonance table thead th { background: var(--tint); color: var(--ink); font-size: .84rem; padding-block: 9px; }
+    #resonance table td { color: var(--ink); font-size: .92rem; }
+    #resonance table tr > :first-child { padding-left: 20px; }
+    #resonance table tr > :nth-child(3) { width: 18%; }
+    #resonance .status {
       display: inline-block; white-space: nowrap; font-size: .81rem; font-weight: 600;
       padding: 4px 11px; border-radius: 20px;
       background: color-mix(in srgb, currentColor 11%, transparent);
     }
-    #tier-0 .pending { color: var(--blue); }
-    #tier-0 .stars { color: var(--amber); }
-    #tier-0 .missing { color: var(--gray); }
-    #tier-0 strong { color: var(--bonus); margin-left: .3em; }
-    #tier-0 small { color: var(--muted); font-size: .87em; }
+    #resonance .pending { color: var(--blue); }
+    #resonance .stars { color: var(--amber); }
+    #resonance .missing { color: var(--gray); }
+    #resonance strong { color: var(--bonus); margin-left: .3em; white-space: nowrap; }
+    #resonance small { color: var(--muted); font-size: .87em; }
     @media (max-width: 560px) {
-      #tier-0 table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-      #tier-0 table, #tier-0 tbody { display: block; }
-      #tier-0 tbody tr {
-        display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+      #resonance table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+      #resonance table, #resonance tbody { display: block; }
+      #resonance tbody tr {
+        display: grid; grid-template-columns: minmax(0, max-content) 1fr auto; align-items: center;
         gap: 3px 10px; padding: 12px 14px;
       }
-      #tier-0 tbody tr + tr { border-top: 1px solid var(--border); }
-      #resonance #tier-0 tbody tr > * { padding: 0; width: auto; border: 0; text-align: left; }
-      #tier-0 table tbody th { font-size: 1rem; }
-      #tier-0 table td:nth-child(2) { font-size: .79rem; color: var(--muted); }
-      #tier-0 table td:nth-child(3) { grid-column: 3; grid-row: 1 / 3; }
-      #tier-0 table td:last-child { grid-column: 1 / 3; font-size: .86rem; }
+      #resonance tbody tr + tr { border-top: 1px solid var(--border); }
+      #resonance table tbody tr > :is(th,td):nth-child(n) { padding: 0; width: auto; border: 0; text-align: left; }
+      #resonance table tbody th { font-size: 1rem; }
+      #resonance table td:nth-child(2) { font-size: .79rem; color: var(--muted); }
+      #resonance table td:nth-child(3) { grid-column: 3; grid-row: 1 / 3; }
+      #resonance table td:last-child { grid-column: 1 / 3; font-size: .86rem; }
     }
   </style>
 </head>
@@ -99,12 +99,12 @@
             <tr><th scope="col">名稱</th><th scope="col">類別</th><th scope="col">狀態</th><th scope="col">說明</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">神秘之山</th><td></td><td></td><td>克隆速度+6% 領導力膨脹+肅清需求</td></tr>
-            <tr><th scope="row">物種起源</th><td></td><td></td><td>克隆速度+6% 領導力膨脹+肅清需求</td></tr>
-            <tr><th scope="row">手塚治蟲的原稿</th><td></td><td></td><td>提煉速度+4% 新火箭裝置持續更新中</td></tr>
-            <tr><th scope="row">嫦娥執桂圖</th><td></td><td></td><td>提煉速度+4% 新火箭裝置持續更新中</td></tr>
-            <tr><th scope="row">黑洞輻射</th><td></td><td></td><td>提煉速度+4% 新火箭裝置持續更新中</td></tr>
-            <tr><th scope="row">奧林匹克憲章</th><td></td><td></td><td>兵種演練寶箱 5%概率獲得雙倍演練代幣</td></tr>
+            <tr><th scope="row">神秘之山</th><td></td><td></td><td>克隆速度<strong>+6%</strong> 領導力膨脹+肅清需求</td></tr>
+            <tr><th scope="row">物種起源</th><td></td><td></td><td>克隆速度<strong>+6%</strong> 領導力膨脹+肅清需求</td></tr>
+            <tr><th scope="row">手塚治蟲的原稿</th><td></td><td></td><td>提煉速度<strong>+4%</strong> 新火箭裝置持續更新中</td></tr>
+            <tr><th scope="row">嫦娥執桂圖</th><td></td><td></td><td>提煉速度<strong>+4%</strong> 新火箭裝置持續更新中</td></tr>
+            <tr><th scope="row">黑洞輻射</th><td></td><td></td><td>提煉速度<strong>+4%</strong> 新火箭裝置持續更新中</td></tr>
+            <tr><th scope="row">奧林匹克憲章</th><td></td><td></td><td>兵種演練寶箱 <strong>5%</strong>概率獲得雙倍演練代幣</td></tr>
             <tr><th scope="row">領導力+40 貴重</th><td></td><td></td><td>兵種強度的底層邏輯 多多益善</td></tr>
           </tbody>
         </table>
@@ -115,23 +115,23 @@
             <tr><th scope="col">名稱</th><th scope="col">類別</th><th scope="col">狀態</th><th scope="col">說明</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">金牛座</th><td></td><td></td><td>許願幣兌換次數+1 每年 120 許願幣 約等於 72000 白</td></tr>
-            <tr><th scope="row">天啟寶盒</th><td></td><td></td><td>神性結晶產量+4% 為了神格快人一步</td></tr>
-            <tr><th scope="row">神殿三角牆</th><td></td><td></td><td>神性結晶產量+4% 為了神格快人一步</td></tr>
-            <tr><th scope="row">塔羅會女祭司</th><td></td><td></td><td>神性結晶產量+4% 為了神格快人一步</td></tr>
+            <tr><th scope="row">金牛座</th><td></td><td></td><td>許願幣兌換次數<strong>+1</strong> 每年 120 許願幣 約等於 72000 白</td></tr>
+            <tr><th scope="row">天啟寶盒</th><td></td><td></td><td>神性結晶產量<strong>+4%</strong> 為了神格快人一步</td></tr>
+            <tr><th scope="row">神殿三角牆</th><td></td><td></td><td>神性結晶產量<strong>+4%</strong> 為了神格快人一步</td></tr>
+            <tr><th scope="row">塔羅會女祭司</th><td></td><td></td><td>神性結晶產量<strong>+4%</strong> 為了神格快人一步</td></tr>
             <tr><th scope="row">領導力+20 貴重</th><td></td><td></td><td>兵種強度的底層邏輯 多多益善</td></tr>
-            <tr><th scope="row">尤彌爾寶匣</th><td></td><td></td><td>金魚族數據演算效果+20% 兵種演練所有兵種生命+%</td></tr>
-            <tr><th scope="row">里海怪物</th><td></td><td></td><td>北極貝族數據演算效果+20% 兵種演練所有兵種防禦+%</td></tr>
-            <tr><th scope="row">漢謨拉比頭像</th><td></td><td></td><td>領導力+10 凍土聖堂人氣+10 兩全其美</td></tr>
-            <tr><th scope="row">吉尼斯世界紀錄大全</th><td></td><td></td><td>領導力+10 草原聖堂人氣+10 兩全其美</td></tr>
-            <tr><th scope="row">假如給我三天光明</th><td></td><td></td><td>領導力+10 山林聖堂人氣+10 兩全其美</td></tr>
-            <tr><th scope="row">芬尼亞傳奇</th><td></td><td></td><td>領導力+10 沼澤聖堂文化+10 兩全其美</td></tr>
-            <tr><th scope="row">自然哲學的數學原理</th><td></td><td></td><td>領導力+10 草原聖堂科技+10 兩全其美</td></tr>
-            <tr><th scope="row">超級雙螺旋模型</th><td></td><td></td><td>所有基因研究速度+2% 日積月累 積少成多</td></tr>
-            <tr><th scope="row">論語</th><td></td><td></td><td>研究所有基因 免費時間+1 小時 效果≈DNA</td></tr>
-            <tr><th scope="row">幾何學</th><td></td><td></td><td>研究所有基因 免費時間+1 小時 效果≈DNA</td></tr>
-            <tr><th scope="row">時間簡史</th><td>收容物</td><td></td><td>蝸族研究所部門 免費研究時間+1 小時 日積月累</td></tr>
-            <tr><th scope="row">諸王之書</th><td>收容物</td><td></td><td>蝸族研究所部門 免費研究時間+1 小時 日積月累</td></tr>
+            <tr><th scope="row">尤彌爾寶匣</th><td></td><td></td><td>金魚族數據演算效果<strong>+20%</strong> 兵種演練所有兵種生命+%</td></tr>
+            <tr><th scope="row">里海怪物</th><td></td><td></td><td>北極貝族數據演算效果<strong>+20%</strong> 兵種演練所有兵種防禦+%</td></tr>
+            <tr><th scope="row">漢謨拉比頭像</th><td></td><td></td><td>領導力<strong>+10</strong> 凍土聖堂人氣<strong>+10</strong> 兩全其美</td></tr>
+            <tr><th scope="row">吉尼斯世界紀錄大全</th><td></td><td></td><td>領導力<strong>+10</strong> 草原聖堂人氣<strong>+10</strong> 兩全其美</td></tr>
+            <tr><th scope="row">假如給我三天光明</th><td></td><td></td><td>領導力<strong>+10</strong> 山林聖堂人氣<strong>+10</strong> 兩全其美</td></tr>
+            <tr><th scope="row">芬尼亞傳奇</th><td></td><td></td><td>領導力<strong>+10</strong> 沼澤聖堂文化<strong>+10</strong> 兩全其美</td></tr>
+            <tr><th scope="row">自然哲學的數學原理</th><td></td><td></td><td>領導力<strong>+10</strong> 草原聖堂科技<strong>+10</strong> 兩全其美</td></tr>
+            <tr><th scope="row">超級雙螺旋模型</th><td></td><td></td><td>所有基因研究速度<strong>+2%</strong> 日積月累 積少成多</td></tr>
+            <tr><th scope="row">論語</th><td></td><td></td><td>研究所有基因 免費時間<strong>+1</strong> 小時 效果≈DNA</td></tr>
+            <tr><th scope="row">幾何學</th><td></td><td></td><td>研究所有基因 免費時間<strong>+1</strong> 小時 效果≈DNA</td></tr>
+            <tr><th scope="row">時間簡史</th><td>收容物</td><td></td><td>蝸族研究所部門 免費研究時間<strong>+1</strong> 小時 日積月累</td></tr>
+            <tr><th scope="row">諸王之書</th><td>收容物</td><td></td><td>蝸族研究所部門 免費研究時間<strong>+1</strong> 小時 日積月累</td></tr>
           </tbody>
         </table>
       </div>
@@ -141,30 +141,30 @@
             <tr><th scope="col">名稱</th><th scope="col">類別</th><th scope="col">狀態</th><th scope="col">說明</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">精神現象學</th><td></td><td></td><td>每日追隨者產出+20% 能加快部落升級進度</td></tr>
-            <tr><th scope="row">麥哲倫的望遠鏡</th><td></td><td></td><td>獲得情報點數量+6% 虛戰永遠不夠用</td></tr>
-            <tr><th scope="row">獨立宣言</th><td></td><td></td><td>獲得情報點數量+6% 虛戰永遠不夠用</td></tr>
-            <tr><th scope="row">迪亞士的航海記錄</th><td></td><td></td><td>探索時獲得魔神細胞數量+7.2% 新區缺細胞可提檔</td></tr>
-            <tr><th scope="row">四羊方尊</th><td></td><td></td><td>火箭神域艙室 可派遣機器人數量+10 每日克隆加速</td></tr>
-            <tr><th scope="row">夜鷹攻擊機</th><td></td><td></td><td>火箭物種戰爭艙室 可派遣機器人數量+10 每日提煉加速</td></tr>
-            <tr><th scope="row">閏中秋月帖</th><td></td><td></td><td>每日琥珀產出+20% 琥珀神格越高越缺</td></tr>
-            <tr><th scope="row">內戰的預感</th><td></td><td></td><td>每日琥珀產出+20% 琥珀神格越高越缺</td></tr>
-            <tr><th scope="row">世界遺產公約</th><td></td><td></td><td>普通合同簽約速度+10% 日積月累 加快開時空展館</td></tr>
-            <tr><th scope="row">復活黃金碑</th><td></td><td></td><td>普通合同簽約速度+10% 日積月累 加快開時空展館</td></tr>
-            <tr><th scope="row">美惠三女神</th><td></td><td></td><td>蜣螂族數據演算效果+20% 兵種演練所有兵種攻擊+%</td></tr>
-            <tr><th scope="row">謝爾曼反托拉斯法</th><td></td><td></td><td>倉鼠族數據演算效果+20% 兵種演練所有兵種追擊+%</td></tr>
-            <tr><th scope="row">秦皇銅車馬</th><td></td><td></td><td>螳螂族數據演算效果+20% 兵種演練所有兵種追擊+%</td></tr>
-            <tr><th scope="row">日出印象</th><td></td><td></td><td>巨龍形態下 暴擊傷害+10% 本體玩家的愛</td></tr>
-            <tr><th scope="row">平復帖</th><td></td><td></td><td>巨龍形態下 暴擊傷害+10% 本體玩家的愛</td></tr>
-            <tr><th scope="row">波茨坦公告</th><td></td><td></td><td>巨龍形態下 所有元素暴擊率+4% 本體玩家的愛</td></tr>
-            <tr><th scope="row">宇宙的琴弦</th><td></td><td></td><td>每上陣 60 兵種 部隊火元素傷害+30 數值強力</td></tr>
-            <tr><th scope="row">惠勒泡沫</th><td></td><td></td><td>石板探索獲得時之沙+5% 日積月累 馬馬虎虎</td></tr>
+            <tr><th scope="row">精神現象學</th><td></td><td></td><td>每日追隨者產出<strong>+20%</strong> 能加快部落升級進度</td></tr>
+            <tr><th scope="row">麥哲倫的望遠鏡</th><td></td><td></td><td>獲得情報點數量<strong>+6%</strong> 虛戰永遠不夠用</td></tr>
+            <tr><th scope="row">獨立宣言</th><td></td><td></td><td>獲得情報點數量<strong>+6%</strong> 虛戰永遠不夠用</td></tr>
+            <tr><th scope="row">迪亞士的航海記錄</th><td></td><td></td><td>探索時獲得魔神細胞數量<strong>+7.2%</strong> 新區缺細胞可提檔</td></tr>
+            <tr><th scope="row">四羊方尊</th><td></td><td></td><td>火箭神域艙室 可派遣機器人數量<strong>+10</strong> 每日克隆加速</td></tr>
+            <tr><th scope="row">夜鷹攻擊機</th><td></td><td></td><td>火箭物種戰爭艙室 可派遣機器人數量<strong>+10</strong> 每日提煉加速</td></tr>
+            <tr><th scope="row">閏中秋月帖</th><td></td><td></td><td>每日琥珀產出<strong>+20%</strong> 琥珀神格越高越缺</td></tr>
+            <tr><th scope="row">內戰的預感</th><td></td><td></td><td>每日琥珀產出<strong>+20%</strong> 琥珀神格越高越缺</td></tr>
+            <tr><th scope="row">世界遺產公約</th><td></td><td></td><td>普通合同簽約速度<strong>+10%</strong> 日積月累 加快開時空展館</td></tr>
+            <tr><th scope="row">復活黃金碑</th><td></td><td></td><td>普通合同簽約速度<strong>+10%</strong> 日積月累 加快開時空展館</td></tr>
+            <tr><th scope="row">美惠三女神</th><td></td><td></td><td>蜣螂族數據演算效果<strong>+20%</strong> 兵種演練所有兵種攻擊+%</td></tr>
+            <tr><th scope="row">謝爾曼反托拉斯法</th><td></td><td></td><td>倉鼠族數據演算效果<strong>+20%</strong> 兵種演練所有兵種追擊+%</td></tr>
+            <tr><th scope="row">秦皇銅車馬</th><td></td><td></td><td>螳螂族數據演算效果<strong>+20%</strong> 兵種演練所有兵種追擊+%</td></tr>
+            <tr><th scope="row">日出印象</th><td></td><td></td><td>巨龍形態下 暴擊傷害<strong>+10%</strong> 本體玩家的愛</td></tr>
+            <tr><th scope="row">平復帖</th><td></td><td></td><td>巨龍形態下 暴擊傷害<strong>+10%</strong> 本體玩家的愛</td></tr>
+            <tr><th scope="row">波茨坦公告</th><td></td><td></td><td>巨龍形態下 所有元素暴擊率<strong>+4%</strong> 本體玩家的愛</td></tr>
+            <tr><th scope="row">宇宙的琴弦</th><td></td><td></td><td>每上陣 60 兵種 部隊火元素傷害<strong>+30</strong> 數值強力</td></tr>
+            <tr><th scope="row">惠勒泡沫</th><td></td><td></td><td>石板探索獲得時之沙<strong>+5%</strong> 日積月累 馬馬虎虎</td></tr>
             <tr><th scope="row">演練鑲嵌</th><td></td><td></td><td>放石碑核心可大幅降低追擊條件</td></tr>
-            <tr><th scope="row">白羊座</th><td></td><td></td><td>煉金試劑購買次數+2 缺橙水的很香</td></tr>
-            <tr><th scope="row">遠古輝煌龍晶</th><td></td><td></td><td>巨龍研究速度+6% 龍八前同調很強</td></tr>
-            <tr><th scope="row">御寶</th><td></td><td></td><td>高麗博物館勳章產量+40 目前勳章處於不斷減少狀態</td></tr>
-            <tr><th scope="row">商龍紋青銅尊</th><td></td><td></td><td>地縫幣產量+100 老區逐漸溢出</td></tr>
-            <tr><th scope="row">單基因免費時間貴重</th><td></td><td></td><td>研究 XX 類基因 免費時間+2 小時 效果略遜於 DNA</td></tr>
+            <tr><th scope="row">白羊座</th><td></td><td></td><td>煉金試劑購買次數<strong>+2</strong> 缺橙水的很香</td></tr>
+            <tr><th scope="row">遠古輝煌龍晶</th><td></td><td></td><td>巨龍研究速度<strong>+6%</strong> 龍八前同調很強</td></tr>
+            <tr><th scope="row">御寶</th><td></td><td></td><td>高麗博物館勳章產量<strong>+40</strong> 目前勳章處於不斷減少狀態</td></tr>
+            <tr><th scope="row">商龍紋青銅尊</th><td></td><td></td><td>地縫幣產量<strong>+100</strong> 老區逐漸溢出</td></tr>
+            <tr><th scope="row">單基因免費時間貴重</th><td></td><td></td><td>研究 XX 類基因 免費時間<strong>+2</strong> 小時 效果略遜於 DNA</td></tr>
           </tbody>
         </table>
       </div>
@@ -174,29 +174,29 @@
             <tr><th scope="col">名稱</th><th scope="col">類別</th><th scope="col">狀態</th><th scope="col">說明</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">領導力貴重</th><td></td><td></td><td>領導力+10 兵種強度的底層邏輯 多多益善</td></tr>
+            <tr><th scope="row">領導力貴重</th><td></td><td></td><td>領導力<strong>+10</strong> 兵種強度的底層邏輯 多多益善</td></tr>
             <tr><th scope="row">聖堂鑲嵌貴重</th><td></td><td></td><td>日積月累 成神有望</td></tr>
             <tr><th scope="row">孵蛋鑲嵌貴重</th><td></td><td></td><td>日積月累 發家致富</td></tr>
-            <tr><th scope="row">聖路易水晶酒杯</th><td>收容物</td><td></td><td>≈所有兵種四維 1% 馬馬虎虎</td></tr>
-            <tr><th scope="row">凱爾特皇家豎琴</th><td>收容物</td><td></td><td>≈所有兵種四維 1% 馬馬虎虎</td></tr>
-            <tr><th scope="row">伊西斯神像</th><td></td><td></td><td>所有兵種防禦+2% 馬馬虎虎</td></tr>
-            <tr><th scope="row">埃伯斯文稿</th><td></td><td></td><td>所有兵種生命+2% 馬馬虎虎</td></tr>
-            <tr><th scope="row">馬賽曲雕塑</th><td></td><td></td><td>所有兵種生命+2% 馬馬虎虎</td></tr>
-            <tr><th scope="row">阿瑞斯雕像</th><td></td><td></td><td>所有兵種攻擊+2% 馬馬虎虎</td></tr>
-            <tr><th scope="row">墨菊圖</th><td></td><td></td><td>所有兵種攻擊+2% 馬馬虎虎</td></tr>
-            <tr><th scope="row">戴珍珠耳環的少女</th><td></td><td></td><td>所有兵種追擊+2% 馬馬虎虎</td></tr>
-            <tr><th scope="row">哈姆雷特</th><td></td><td></td><td>元素法陣 產出魔菱概率+10% 多一點是一點</td></tr>
-            <tr><th scope="row">少年維特之煩惱</th><td></td><td></td><td>每日獲得所有命石數量+20% 萬一更新了呢</td></tr>
-            <tr><th scope="row">世界人權宣言</th><td></td><td></td><td>俱樂部格鬥月報收益+10% 蚊子腿也是肉</td></tr>
-            <tr><th scope="row">巨蟹座</th><td></td><td></td><td>自動採集機 獲得白蝌蚪數量+10% 不要白不要</td></tr>
-            <tr><th scope="row">蓋亞之手</th><td></td><td></td><td>每日擊敗殺手 獲得白蝌蚪數量+15 不要白不要</td></tr>
-            <tr><th scope="row">黎曼猜想手稿</th><td>收容物</td><td></td><td>每日擊敗殺手 獲得白蝌蚪數量+5% 不要白不要</td></tr>
-            <tr><th scope="row">赫爾墨斯和小酒神</th><td></td><td></td><td>火箭神域艙室 採集效率+10% 每日克隆速度</td></tr>
-            <tr><th scope="row">南極條約</th><td></td><td></td><td>火箭物種戰爭艙室 採集效率+10% 每日提煉速度</td></tr>
-            <tr><th scope="row">孟德爾遺傳手稿</th><td></td><td></td><td>陽光飼料 2%概率額外獲得綠色花蕊 日積月累 百花齊放</td></tr>
-            <tr><th scope="row">睡蓮池與玫瑰</th><td></td><td></td><td>陽光飼料 2%概率額外獲得綠色花蕊 日積月累 百花齊放</td></tr>
-            <tr><th scope="row">諸神的盛宴</th><td></td><td></td><td>陽光飼料 2%概率額外獲得綠色花蕊 日積月累 百花齊放</td></tr>
-            <tr><th scope="row">星之彩</th><td>收容物</td><td></td><td>物種戰爭 挖掘獲得有機質+10% 不用白加速其實不會缺</td></tr>
+            <tr><th scope="row">聖路易水晶酒杯</th><td>收容物</td><td></td><td>≈所有兵種四維 <strong>1%</strong> 馬馬虎虎</td></tr>
+            <tr><th scope="row">凱爾特皇家豎琴</th><td>收容物</td><td></td><td>≈所有兵種四維 <strong>1%</strong> 馬馬虎虎</td></tr>
+            <tr><th scope="row">伊西斯神像</th><td></td><td></td><td>所有兵種防禦<strong>+2%</strong> 馬馬虎虎</td></tr>
+            <tr><th scope="row">埃伯斯文稿</th><td></td><td></td><td>所有兵種生命<strong>+2%</strong> 馬馬虎虎</td></tr>
+            <tr><th scope="row">馬賽曲雕塑</th><td></td><td></td><td>所有兵種生命<strong>+2%</strong> 馬馬虎虎</td></tr>
+            <tr><th scope="row">阿瑞斯雕像</th><td></td><td></td><td>所有兵種攻擊<strong>+2%</strong> 馬馬虎虎</td></tr>
+            <tr><th scope="row">墨菊圖</th><td></td><td></td><td>所有兵種攻擊<strong>+2%</strong> 馬馬虎虎</td></tr>
+            <tr><th scope="row">戴珍珠耳環的少女</th><td></td><td></td><td>所有兵種追擊<strong>+2%</strong> 馬馬虎虎</td></tr>
+            <tr><th scope="row">哈姆雷特</th><td></td><td></td><td>元素法陣 產出魔菱概率<strong>+10%</strong> 多一點是一點</td></tr>
+            <tr><th scope="row">少年維特之煩惱</th><td></td><td></td><td>每日獲得所有命石數量<strong>+20%</strong> 萬一更新了呢</td></tr>
+            <tr><th scope="row">世界人權宣言</th><td></td><td></td><td>俱樂部格鬥月報收益<strong>+10%</strong> 蚊子腿也是肉</td></tr>
+            <tr><th scope="row">巨蟹座</th><td></td><td></td><td>自動採集機 獲得白蝌蚪數量<strong>+10%</strong> 不要白不要</td></tr>
+            <tr><th scope="row">蓋亞之手</th><td></td><td></td><td>每日擊敗殺手 獲得白蝌蚪數量<strong>+15</strong> 不要白不要</td></tr>
+            <tr><th scope="row">黎曼猜想手稿</th><td>收容物</td><td></td><td>每日擊敗殺手 獲得白蝌蚪數量<strong>+5%</strong> 不要白不要</td></tr>
+            <tr><th scope="row">赫爾墨斯和小酒神</th><td></td><td></td><td>火箭神域艙室 採集效率<strong>+10%</strong> 每日克隆速度</td></tr>
+            <tr><th scope="row">南極條約</th><td></td><td></td><td>火箭物種戰爭艙室 採集效率<strong>+10%</strong> 每日提煉速度</td></tr>
+            <tr><th scope="row">孟德爾遺傳手稿</th><td></td><td></td><td>陽光飼料 <strong>2%</strong>概率額外獲得綠色花蕊 日積月累 百花齊放</td></tr>
+            <tr><th scope="row">睡蓮池與玫瑰</th><td></td><td></td><td>陽光飼料 <strong>2%</strong>概率額外獲得綠色花蕊 日積月累 百花齊放</td></tr>
+            <tr><th scope="row">諸神的盛宴</th><td></td><td></td><td>陽光飼料 <strong>2%</strong>概率額外獲得綠色花蕊 日積月累 百花齊放</td></tr>
+            <tr><th scope="row">星之彩</th><td>收容物</td><td></td><td>物種戰爭 挖掘獲得有機質<strong>+10%</strong> 不用白加速其實不會缺</td></tr>
           </tbody>
         </table>
       </div>
