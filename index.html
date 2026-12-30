@@ -30,11 +30,7 @@
         --amber: #ffca7a; --gray: #bbc4d2; --bonus: #62dfbc;
       }
     }
-    #resonance table :is(th,td) { padding: 15px 12px; vertical-align: middle; }
-    #resonance table thead th { background: var(--tint); color: var(--ink); font-size: .84rem; padding-block: 9px; }
-    #resonance table td { color: var(--ink); font-size: .92rem; }
-    #resonance table tr > :first-child { padding-left: 20px; }
-    #resonance table tr > :nth-child(3) { width: 18%; }
+    #resonance table td { color: var(--ink); }
     #resonance .status {
       display: inline-block; white-space: nowrap; font-size: .81rem; font-weight: 600;
       padding: 4px 11px; border-radius: 20px;
@@ -45,20 +41,18 @@
     #resonance .missing { color: var(--gray); }
     #resonance strong { color: var(--bonus); margin-left: .3em; white-space: nowrap; }
     #resonance small { color: var(--muted); font-size: .87em; }
-    @media (max-width: 560px) {
-      #resonance table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-      #resonance table, #resonance tbody { display: block; }
-      #resonance tbody tr {
-        display: grid; grid-template-columns: minmax(0, max-content) 1fr auto; align-items: center;
-        gap: 3px 10px; padding: 12px 14px;
-      }
-      #resonance tbody tr + tr { border-top: 1px solid var(--border); }
-      #resonance table tbody tr > :is(th,td):nth-child(n) { padding: 0; width: auto; border: 0; text-align: left; }
-      #resonance table tbody th { font-size: 1rem; }
-      #resonance table td:nth-child(2) { font-size: .79rem; color: var(--muted); }
-      #resonance table td:nth-child(3) { grid-column: 3; grid-row: 1 / 3; }
-      #resonance table td:last-child { grid-column: 1 / 3; font-size: .86rem; }
+    #resonance table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    #resonance table, #resonance tbody { display: block; }
+    #resonance tbody tr {
+      display: grid; grid-template-columns: minmax(0, max-content) 1fr auto; align-items: center;
+      gap: 3px 10px; padding: 12px 14px;
     }
+    #resonance tbody tr + tr { border-top: 1px solid var(--border); }
+    #resonance table tbody tr > :is(th,td):nth-child(n) { padding: 0; width: auto; border: 0; text-align: left; }
+    #resonance table tbody th { font-size: 1rem; }
+    #resonance table td:nth-child(2) { font-size: .79rem; color: var(--muted); }
+    #resonance table td:nth-child(3) { grid-column: 3; grid-row: 1 / 3; }
+    #resonance table td:last-child { grid-column: 1 / 3; font-size: .86rem; }
     #resonance .status.completed {
       color: white; font-weight: 800; letter-spacing: .06em;
       border: 2px solid transparent;
@@ -68,11 +62,7 @@
     }
     #resonance .attuned { position: relative; background: #ffc95c0d; }
     #resonance .orbit { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    #resonance table tbody tr.attuned > * { padding-block: 21px; }
-    @media (max-width: 560px) {
-      #resonance tbody tr.attuned { padding: 20px 18px; }
-      #resonance table tbody tr.attuned > :nth-child(n) { padding: 0; }
-    }
+    #resonance tbody tr.attuned { padding: 20px 18px; }
   </style>
 </head>
 <body>
