@@ -59,7 +59,43 @@
       #resonance table td:nth-child(3) { grid-column: 3; grid-row: 1 / 3; }
       #resonance table td:last-child { grid-column: 1 / 3; font-size: .86rem; }
     }
-    #resonance .status.completed { color: var(--bonus); }
+    #resonance .status.completed {
+      --spectrum: linear-gradient(90deg,#ff2376,#ff7a00,#ffdf19,#32ed82,#09e5ff,#5960ff,#b436ff,#ff2376);
+      position: relative; isolation: isolate; margin: 13px 6px 3px;
+      color: white; font-weight: 800; letter-spacing: .06em; padding: 3px 10px;
+      border: 2px solid transparent;
+      background: linear-gradient(#41245e,#15102e) padding-box, var(--spectrum) border-box;
+      text-shadow: 0 0 5px #ffd9ff;
+      box-shadow: -3px 1px 10px #ff485b88,3px 1px 10px #562bff88,inset 0 0 6px #cb71ff88;
+    }
+    #resonance .completed::before, #resonance .completed::after {
+      content: ""; position: absolute; pointer-events: none; z-index: -1;
+    }
+    #resonance .completed::before {
+      inset: -21px -11px 0; background: var(--spectrum); transform-origin: 50% 75%;
+      mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 46' preserveAspectRatio='none'><path d='M13 44Q0 40 1 18Q5 28 10 26C5 17 15 14 11 6Q19 10 20 21Q28 18 25 9Q32 13 32 19C32 9 43 10 44 0Q52 7 47 17Q54 16 56 7Q62 12 61 19Q73 15 70 3Q82 13 76 23Q85 21 87 12Q93 33 77 44C91 11 0 11 13 44Z'/></svg>") center/100% 100%;
+    }
+    #resonance .completed::after {
+      width: 3px; height: 3px; top: -9px; left: 0; border-radius: 50%;
+      box-shadow: 1px -6px #ff4269, 20px -4px #ffb100, 44px -7px #00ccd7, 65px -3px #b651ff;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #resonance .completed::before { animation: blaze .65s ease-in-out infinite alternate, prism 4s linear infinite; }
+      #resonance .completed::after { animation: embers 1.25s ease-out infinite; }
+    }
+    @keyframes blaze {
+      from { transform: scaleY(.87) skewX(-5deg); }
+      to { transform: scaleY(1.08) skewX(4deg); }
+    }
+    @keyframes prism {
+      from { filter: hue-rotate(0deg) drop-shadow(0 0 3px #ff5d89); }
+      to { filter: hue-rotate(360deg) drop-shadow(0 0 3px #ff5d89); }
+    }
+    @keyframes embers {
+      from { transform: translate(-2px,7px); opacity: 0; }
+      35% { opacity: 1; }
+      to { transform: translate(3px,-11px); opacity: 0; }
+    }
   </style>
 </head>
 <body>
