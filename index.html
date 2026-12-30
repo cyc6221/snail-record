@@ -36,7 +36,12 @@
       padding: 4px 11px; border-radius: 20px;
       background: color-mix(in srgb, currentColor 11%, transparent);
     }
-    #resonance .pending { color: var(--blue); }
+    #resonance .status.awakened {
+      border: 2px solid #ff831c; color: white; background: #aa4100;
+      font-weight: 800; letter-spacing: .06em;
+      box-shadow: 0 0 8px #ff780050, inset 0 0 6px #ff881c99;
+    }
+    #resonance .attuned.orange { background: #ff78000a; }
     #resonance .stars { color: var(--amber); }
     #resonance .missing { color: var(--gray); }
     #resonance strong { color: var(--bonus); margin-left: .3em; white-space: nowrap; }
@@ -88,10 +93,10 @@
             <tr><th scope="col">名稱</th><th scope="col">類別</th><th scope="col">狀態</th><th scope="col">說明</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">粒子對撞機</th><td>科技</td><td><span class="status pending">未同調</span></td><td>時光機三件套</td></tr>
+            <tr><th scope="row">粒子對撞機</th><td>科技</td><td><span class="status awakened">覺醒</span></td><td>時光機三件套</td></tr>
             <tr><th scope="row">量子通訊器</th><td>科技</td><td><span class="status stars">五星</span></td><td>時光機三件套</td></tr>
-            <tr><th scope="row">相對論手稿</th><td>科技</td><td><span class="status pending">未同調</span></td><td>時光機三件套</td></tr>
-            <tr><th scope="row">托卡馬克裝置</th><td>科技</td><td><span class="status pending">未同調</span></td><td>時光機三件套<small>（較弱）</small></td></tr>
+            <tr><th scope="row">相對論手稿</th><td>科技</td><td><span class="status awakened">覺醒</span></td><td>時光機三件套</td></tr>
+            <tr><th scope="row">托卡馬克裝置</th><td>科技</td><td><span class="status awakened">覺醒</span></td><td>時光機三件套<small>（較弱）</small></td></tr>
             <tr><th scope="row">摩羯座</th><td>科技</td><td><span class="status missing">未獲得</span></td><td>所有兵種數量上限<strong>+40</strong></td></tr>
             <tr><th scope="row">雙魚座</th><td>人氣</td><td><span class="status missing">未獲得</span></td><td>領導力<strong>+80</strong></td></tr>
           </tbody>
@@ -105,9 +110,9 @@
           <tbody>
             <tr><th scope="row">貴重品</th><td></td><td></td><td>領導力<strong>+40</strong></td></tr>
             <tr><th scope="row">神秘之山</th><td>藝術</td><td><span class="status stars">四星</span></td><td>克隆速度<strong>+6%</strong></td></tr>
-            <tr><th scope="row">物種起源</th><td>人氣</td><td><span class="status pending">未同調</span></td><td>克隆速度<strong>+6%</strong></td></tr>
+            <tr><th scope="row">物種起源</th><td>人氣</td><td><span class="status awakened">覺醒</span></td><td>克隆速度<strong>+6%</strong></td></tr>
             <tr><th scope="row">手塚治虫的原稿</th><td>人氣</td><td><span class="status missing">未獲得</span></td><td>提煉速度<strong>+4%</strong></td></tr>
-            <tr><th scope="row">嫦娥執桂圖</th><td>藝術</td><td><span class="status pending">未同調</span></td><td>提煉速度<strong>+4%</strong></td></tr>
+            <tr><th scope="row">嫦娥執桂圖</th><td>藝術</td><td><span class="status awakened">覺醒</span></td><td>提煉速度<strong>+4%</strong></td></tr>
             <tr><th scope="row">黑洞輻射</th><td></td><td></td><td>提煉速度<strong>+4%</strong></td></tr>
             <tr><th scope="row">奧林匹克憲章</th><td>人氣</td><td><span class="status stars">五星</span></td><td>兵種演練寶箱 <strong>5%</strong>獲得雙倍演練代幣</td></tr>
           </tbody>
@@ -168,8 +173,8 @@
             <tr><th scope="row">御寶</th><td></td><td></td><td>高麗博物館勳章產量<strong>+40</strong> 目前勳章處於不斷減少狀態</td></tr>
             <tr><th scope="row">商龍紋青銅尊</th><td></td><td></td><td>地縫幣產量<strong>+100</strong> 老區逐漸溢出</td></tr>
             <tr><th scope="row">單基因免費時間貴重</th><td></td><td></td><td>研究 XX 類基因 免費時間<strong>+2</strong> 小時 效果略遜於 DNA</td></tr>
-            <tr><th scope="row">第五元素</th><td>科技</td><td><span class="status pending">未同調</span></td><td>惡魔研究免費時間<strong>+2</strong>小時</td></tr>
-            <tr><th scope="row">遠古輝煌龍晶</th><td>信仰</td><td><span class="status pending">未同調</span></td><td>巨龍研究速度<strong>+6%</strong></td></tr>
+            <tr><th scope="row">第五元素</th><td>科技</td><td><span class="status awakened">覺醒</span></td><td>惡魔研究免費時間<strong>+2</strong>小時</td></tr>
+            <tr><th scope="row">遠古輝煌龍晶</th><td>信仰</td><td><span class="status awakened">覺醒</span></td><td>巨龍研究速度<strong>+6%</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -212,9 +217,11 @@
   <script src="app.js?v=3"></script>
   <script>
     // 沿圓角框取樣，讓尾焰跟著頭部轉彎。
-    document.querySelectorAll('#resonance .status.completed').forEach(function (badge) {
+    document.querySelectorAll('#resonance .status:is(.completed,.awakened)').forEach(function (badge) {
       const row = badge.closest('tr');
+      const orange = badge.classList.contains('awakened');
       row.classList.add('attuned');
+      if (orange) row.classList.add('orange');
       const canvas = document.createElement('canvas');
       canvas.className = 'orbit';
       canvas.setAttribute('aria-hidden', 'true');
@@ -225,7 +232,7 @@
       const colors = ['#9292ff','#81adff','#70dcff','#52edc5','#8bec78','#fff075','#ffac49','#ff6954'];
       function draw(time) {
         ctx.clearRect(0,0,w,h);
-        ctx.strokeStyle = '#d59a40aa';
+        ctx.strokeStyle = orange ? '#ff781fcc' : '#d59a40aa';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.roundRect(8, 8, w-16, h-16, 12);
@@ -248,15 +255,15 @@
             ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
           }
           for (const [x,y,r,t] of trail) {
-            if(t<.85 || (t>.91 && t<.95)) dot(x,y,r+.85,'#665582');
+            if(t<.85 || (t>.91 && t<.95)) dot(x,y,r+.85,orange ? '#cc5100' : '#665582');
           }
           for (const [x,y,r,t] of trail) {
-            if(t<.85 || (t>.91 && t<.95)) dot(x,y,Math.max(.9,r),colors[Math.floor(t*7.99)]);
+            if(t<.85 || (t>.91 && t<.95)) dot(x,y,Math.max(.9,r),orange ? '#ff851b' : colors[Math.floor(t*7.99)]);
           }
           for (const [x,y,r,t] of trail) {
-            if(t<.62) dot(x,y-1,r*.24,'#ffffff9c');
+            if(t<.62) dot(x,y-1,r*.24,orange ? '#ffbf78' : '#ffffff9c');
           }
-          dot(trail[0][0]+1,trail[0][1]-2,2.4,'white');
+          dot(trail[0][0]+1,trail[0][1]-2,2.4,orange ? '#ffd5a1' : 'white');
         }
         if(!reduce.matches) frame=requestAnimationFrame(draw);
       }
