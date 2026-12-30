@@ -116,8 +116,35 @@
   }
 
   // ---- 蝸牛 ----------------------------------------------------------
+  // 煙火留在達標點，讓蝸牛繼續前進。
+  function celebrate(root, snail, mark) {
+    var burst = svg('g', {
+      class: 'firework', transform: 'translate(' + mark.x + ',' + mark.y + ')',
+      'pointer-events': 'none', 'aria-hidden': 'true'
+    });
+    root.insertBefore(burst, snail);
+    var colors = ['#ffb020', '#ed527d', '#18b7ac', '#9765ed'];
+    for (var i = 0; i < 16; i++) {
+      var angle = i * Math.PI / 8;
+      var radius = i % 2 ? 23 : 35;
+      var dx = Math.cos(angle) * radius, dy = Math.sin(angle) * radius;
+      var spark = svg('path', {
+        d: i % 2 ? 'M0 -4 L1 -1 L4 0 L1 1 L0 4 L-1 1 L-4 0 L-1 -1 Z' : 'M-1 -3 H1 V3 H-1 Z',
+        fill: colors[(i + Math.floor(i / 4)) % colors.length]
+      });
+      burst.appendChild(spark);
+      spark.animate([
+        { transform: 'translate(0,-12px) scale(.3)', opacity: 0 },
+        { opacity: 1, offset: 0.12 },
+        { transform: 'translate(' + dx + 'px,' + (dy - 20) + 'px) rotate(' + (i * 22.5 + 90) + 'deg)', opacity: 1, offset: 0.55 },
+        { transform: 'translate(' + dx * 1.15 + 'px,' + (dy - 6) + 'px) rotate(230deg) scale(.35)', opacity: 0 }
+      ], { duration: 780, easing: 'ease-out', fill: 'forwards' });
+    }
+    burst.animate([{ opacity: 1, offset: 0.75 }, { opacity: 0 }], 780).onfinish = function () { burst.remove(); };
+  }
+
   // 讓蝸牛沿著折線從起點爬到終點；animate 為 false 時直接停在終點
-  function crawl(root, path, snail, animate) {
+  function crawl(root, path, snail, animate, marks) {
     var total = path.getTotalLength();
     function place(len, stretch) {
       var p = path.getPointAtLength(len);
@@ -129,13 +156,18 @@
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!animate || still || !total) { place(total, 1); return; }
     var seconds = Snail.loadSeconds(), duration = seconds * 1000, begin = null;
+    var next = 0;
     place(0, 1);
     requestAnimationFrame(function step(now) {
-      if (!root.isConnected) return; // 圖表已重畫
+      if (!root.isConnected || root.closest('[hidden]')) return; // 圖表已重畫
       if (begin === null) begin = now;
       var k = Math.min(1, (now - begin) / duration);
       // 一伸一縮地前進
       place(total * k, k < 1 ? 1 + 0.08 * Math.sin(k * Math.PI * 2 * seconds) : 1);
+      // 快速播放或掉幀時，補上這一幀跨過的所有里程碑。
+      while (next < marks.length && marks[next].progress <= k) {
+        celebrate(root, snail, marks[next++]);
+      }
       if (k < 1) requestAnimationFrame(step);
     });
   }
@@ -202,9 +234,17 @@
       }
     }
 
+    // 使用與 SVG 相同的座標，按折線累積長度計算達標時間。
+    var marks = [], distance = 0, prevX, prevY;
     var line = points.map(function (p, i) {
-      return (i ? 'L' : 'M') + x(p.t).toFixed(1) + ',' + y(p.value).toFixed(1);
+      var px = +x(p.t).toFixed(1), py = +y(p.value).toFixed(1);
+      if (i) distance += Math.hypot(px - prevX, py - prevY);
+      if (p.milestone) marks.push({ x: px, y: py, distance: distance });
+      prevX = px;
+      prevY = py;
+      return (i ? 'L' : 'M') + px + ',' + py;
     }).join('');
+    marks.forEach(function (mark) { mark.progress = distance ? mark.distance / distance : 0; });
     var last = points[points.length - 1];
     root.appendChild(svg('path', {
       class: 'area',
@@ -306,7 +346,7 @@
     var hit = svg('rect', { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: 'transparent' });
     [cross, hoverRing, hoverDot, hit].forEach(function (n) { root.appendChild(n); });
     wrap.appendChild(root);
-    crawl(root, linePath, snail, animate);
+    crawl(root, linePath, snail, animate, marks);
 
     var tip = el('div', { className: 'tip', hidden: '' });
     var tipDate = el('div', { className: 'd' });
