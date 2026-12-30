@@ -68,6 +68,21 @@
     #resonance .attuned { position: relative; background: #ffc95c0d; }
     #resonance .orbit { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #resonance tbody tr.attuned { padding: 20px 18px; }
+    #resonance .rank {
+      display: inline-flex; gap: 2px; margin-left: 7px; vertical-align: middle;
+      transform: skewX(-10deg); filter: drop-shadow(0 1px 0 #914706);
+    }
+    #resonance .rank i {
+      display: grid; place-items: center; width: 16px; height: 18px;
+      font: 900 13px/1 Arial,sans-serif; color: #673207; text-shadow: 0 1px #fff3a0;
+      background: linear-gradient(150deg,#ffe58c,#fffad3 27%,#ffcb32 51%,#eb8609);
+      border: 1px solid #bc740e; border-radius: 5px 2px;
+      box-shadow: inset 0 1px #fff9bf;
+    }
+    @media (max-width: 360px) {
+      #resonance tbody tr:has(.rank) { column-gap: 5px; }
+      #resonance .rank i { width: 13px; height: 16px; font-size: 11px; }
+    }
   </style>
 </head>
 <body>
@@ -172,7 +187,7 @@
             <tr><th scope="row">白羊座</th><td></td><td></td><td>煉金試劑購買次數<strong>+2</strong> 缺橙水的很香</td></tr>
             <tr><th scope="row">御寶</th><td></td><td></td><td>高麗博物館勳章產量<strong>+40</strong> 目前勳章處於不斷減少狀態</td></tr>
             <tr><th scope="row">商龍紋青銅尊</th><td></td><td></td><td>地縫幣產量<strong>+100</strong> 老區逐漸溢出</td></tr>
-            <tr><th scope="row">遠古輝煌龍晶</th><td>信仰</td><td><span class="status awakened">覺醒</span></td><td>巨龍研究速度<strong>+6%</strong></td></tr>
+            <tr><th scope="row">遠古輝煌龍晶</th><td>信仰<span class="rank" role="img" aria-label="等級 SSS"><i>S</i><i>S</i><i>S</i></span></td><td><span class="status awakened">覺醒</span></td><td>巨龍研究速度<strong>+6%</strong></td></tr>
             <tr><th scope="row">第五元素</th><td>科技</td><td><span class="status awakened">覺醒</span></td><td>惡魔研究免費時間<strong>+2</strong>小時</td></tr>
             <tr><th scope="row">托卡馬克裝置</th><td>科技</td><td><span class="status awakened">覺醒</span></td><td>異種研究免費時間<strong>+2</strong>小時</td></tr>
             <tr><th scope="row">三臉神像</th><td>信仰</td><td><span class="status awakened">覺醒</span></td><td>喪屍研究免費時間<strong>+2</strong>小時</td></tr>
